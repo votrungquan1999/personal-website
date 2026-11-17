@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { buildPersonJsonLd } from "src/lib/person-jsonld";
 import { buildPageMetadata } from "src/lib/seo";
 import Link from "next/link";
 import { Button } from "src/components/ui/button";
@@ -28,6 +29,13 @@ export const metadata: Metadata = buildPageMetadata({
 export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
+      <script
+        type="application/ld+json"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD; "<" is escaped
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(buildPersonJsonLd()).replace(/</g, "\\u003c"),
+        }}
+      />
       <main className="container mx-auto max-w-6xl px-8 py-12 flex-1 flex flex-col items-center justify-center">
         <div className="w-full flex justify-end mb-8">
           <ThemeToggle />

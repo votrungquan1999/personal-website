@@ -176,22 +176,25 @@ images: {
 
 ## SEO Configuration
 
-**Location**: `src/app/layout.tsx`
+**Location**: `src/app/layout.tsx` (site-wide defaults) and `src/lib/seo.ts` (per-page helper)
 
-Comprehensive SEO metadata configured in the root layout:
+Site-wide SEO defaults live in the root layout; each page sets its own title, description, canonical and social cards through `buildPageMetadata` in `src/lib/seo.ts` (which also exports `SITE_URL` and `OG_IMAGE_URL`):
 
 - **OpenGraph tags**: OG image (`/personal_website_og.png`), title, description, type, locale
 - **Twitter Card**: Large image card format for better social sharing
 - **Keywords**: Relevant technical and professional keywords
 - **Robots**: Configured for full indexing by search engines
-- **Canonical URL**: Set to `https://quanvo.dev`
+- **Canonical URL**: Per page via `buildPageMetadata`; `openGraph.url` always equals the canonical. The layout sets none
+- **Main résumé page**: `/strength-first` (Core Strengths) is the main résumé page and self-canonical; `/statement-driven`, `/story-led` and `/impact-dashboard` keep their own titles but canonicalise to `/strength-first`. `/portfolio` (the layout chooser) is self-canonical
 - **Title template**: Allows page-specific titles with site name suffix
 
 **Sitemap**: `src/app/sitemap.ts` - Dynamic sitemap including all main routes:
 - Landing page (/)
 - Portfolio selector (/portfolio)
 - Projects showcase (/projects)
-- All 4 variant pages
+- Core Strengths résumé (/strength-first) only; the other three layouts are left out because they canonicalise to it
+
+**Structured data**: `src/lib/person-jsonld.ts` builds Person JSON-LD (name, site URL, job title, GitHub and LinkedIn in `sameAs`) from `resumeData`; the homepage renders it as `<script type="application/ld+json">`. Phone and email are never included.
 
 **Robots.txt**: `public/robots.txt` - Allows all crawlers and references sitemap
 
