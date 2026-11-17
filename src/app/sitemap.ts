@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "src/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://quanvo.dev";
+  const baseUrl = SITE_URL;
   const currentDate = new Date();
 
   return [

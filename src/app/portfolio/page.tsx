@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
+import { buildPageMetadata } from "src/lib/seo";
 import { ThemeToggle } from "src/components/theme-toggle";
 import { PortfolioSelector } from "src/components/portfolio-selector";
 import { Footer } from "src/components/footer";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Portfolio",
+  description:
+    "Explore Quan Vo's experience, skills and achievements in the layout you prefer: the same résumé presented in four reading styles.",
+  path: "/portfolio",
+});
 
 /**
  * Portfolio Selector Page

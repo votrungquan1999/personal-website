@@ -1,9 +1,18 @@
+import type { Metadata } from "next";
+import { buildPageMetadata } from "src/lib/seo";
 import { SideProjectsShowcase } from "src/components/side-projects-showcase";
 import { ThemeToggle } from "src/components/theme-toggle";
 import { Footer } from "src/components/footer";
 import Link from "next/link";
 import { Button } from "src/components/ui/button";
 import { ArrowLeft } from "lucide-react";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Side Projects",
+  description:
+    "Side projects by Quan Vo, including Jerni, a business website and websites and learning apps for an EdTech brand.",
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (

@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { buildPageMetadata } from "src/lib/seo";
 import Link from "next/link";
 import { Button } from "src/components/ui/button";
 import {
@@ -11,6 +13,14 @@ import { ThemeToggle } from "src/components/theme-toggle";
 import { Footer } from "src/components/footer";
 import { resumeData } from "src/data/resume";
 import { ArrowRight } from "lucide-react";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Quan Vo - Senior Product Engineer",
+  description:
+    "Product-driven full‑stack engineer who leads web-based solutions across logistics, fashion tech, and SaaS with a focus on accessibility and user experience.",
+  path: "/",
+  absoluteTitle: true,
+});
 
 /**
  * Landing page - navigation hub for portfolio and future sections
