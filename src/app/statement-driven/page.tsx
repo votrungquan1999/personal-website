@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { buildPageMetadata } from "src/lib/seo";
 import { V2Hero } from "src/components/v2-hero";
 import { V2ProofPoints } from "src/components/v2-proof-points";
 import { V2Philosophy } from "src/components/v2-philosophy";
@@ -9,6 +11,14 @@ import { Experience } from "src/components/experience";
 import { ThemeToggle } from "src/components/theme-toggle";
 import { VariantSelector } from "src/components/variant-selector";
 import { Footer } from "src/components/footer";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Impact & Proof",
+  description:
+    "Quan Vo's résumé led by a clear value proposition and the proof behind it: measurable results, experience and projects.",
+  path: "/statement-driven",
+  canonicalPath: "/strength-first",
+});
 
 /**
  * Variant 2: Statement-Driven

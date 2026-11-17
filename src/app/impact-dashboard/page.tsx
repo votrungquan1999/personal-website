@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { buildPageMetadata } from "src/lib/seo";
 import { V4Hero } from "src/components/v4-hero";
 import { V4ImpactAtGlance } from "src/components/v4-impact-at-glance";
 import { V4Methodology } from "src/components/v4-methodology";
@@ -8,6 +10,14 @@ import { Experience } from "src/components/experience";
 import { ThemeToggle } from "src/components/theme-toggle";
 import { VariantSelector } from "src/components/variant-selector";
 import { Footer } from "src/components/footer";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Metrics & Results",
+  description:
+    "Quan Vo's résumé with the numbers up front: impact metrics, methodology, strengths and projects at a glance.",
+  path: "/impact-dashboard",
+  canonicalPath: "/strength-first",
+});
 
 /**
  * Variant 4: Impact Dashboard

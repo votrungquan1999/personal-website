@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { buildPageMetadata } from "src/lib/seo";
 import { V3Hero } from "src/components/v3-hero";
 import { V3Approach } from "src/components/v3-approach";
 import { V3WhatThisMeans } from "src/components/v3-what-this-means";
@@ -8,6 +10,14 @@ import { Experience } from "src/components/experience";
 import { ThemeToggle } from "src/components/theme-toggle";
 import { VariantSelector } from "src/components/variant-selector";
 import { Footer } from "src/components/footer";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Problem-Solving",
+  description:
+    "Quan Vo's résumé told as a story: how he approaches problems, what it means for teams, and the work that proves it.",
+  path: "/story-led",
+  canonicalPath: "/strength-first",
+});
 
 /**
  * Variant 3: Story-Led Flow

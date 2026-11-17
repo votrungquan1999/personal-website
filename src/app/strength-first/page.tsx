@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { buildPageMetadata } from "src/lib/seo";
 import { V1Hero } from "src/components/v1-hero";
 import { V1StrengthBento } from "src/components/v1-strength-bento";
 import { V1ProblemSolving } from "src/components/v1-problem-solving";
@@ -7,6 +9,13 @@ import { Experience } from "src/components/experience";
 import { ThemeToggle } from "src/components/theme-toggle";
 import { VariantSelector } from "src/components/variant-selector";
 import { Footer } from "src/components/footer";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Core Strengths",
+  description:
+    "Quan Vo's résumé built around his core strengths as a product-driven full-stack engineer, with experience, projects and technical skills.",
+  path: "/strength-first",
+});
 
 /**
  * Variant 1: Strength-First Bento
