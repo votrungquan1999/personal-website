@@ -49,3 +49,6 @@ Pulumi.*.yaml
 infrastructure/node_modules/
 
 chrome
+
+# Personal knowledge-base memories written by ai-rules sync; never commit
+.claude/rules/kb-memory.md
